@@ -1,17 +1,7 @@
 import React from 'react';
 import './Footer.css';
 
-/**
- * Footer Component
- * 
- * Features:
- * - Dark purple theme matching header
- * - Company information
- * - Quick links
- * - Social media icons (placeholder)
- * - Copyright information
- * - Responsive design
- */
+
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
@@ -40,7 +30,9 @@ const Footer = () => {
               <div className="flex space-x-4">
                 {/* Social Media Icons */}
                 <a
-                  href="#"
+                  href="https://facebook.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="social-icon w-10 h-10 rounded-full bg-dark-purple-800 hover:bg-dark-purple-700 flex items-center justify-center transition-all duration-300 transform hover:scale-110"
                   aria-label="Facebook"
                 >
@@ -49,7 +41,9 @@ const Footer = () => {
                   </svg>
                 </a>
                 <a
-                  href="#"
+                  href="https://twitter.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="social-icon w-10 h-10 rounded-full bg-dark-purple-800 hover:bg-dark-purple-700 flex items-center justify-center transition-all duration-300 transform hover:scale-110"
                   aria-label="Twitter"
                 >
@@ -58,7 +52,9 @@ const Footer = () => {
                   </svg>
                 </a>
                 <a
-                  href="#"
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="social-icon w-10 h-10 rounded-full bg-dark-purple-800 hover:bg-dark-purple-700 flex items-center justify-center transition-all duration-300 transform hover:scale-110"
                   aria-label="LinkedIn"
                 >
@@ -67,7 +63,9 @@ const Footer = () => {
                   </svg>
                 </a>
                 <a
-                  href="#"
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="social-icon w-10 h-10 rounded-full bg-dark-purple-800 hover:bg-dark-purple-700 flex items-center justify-center transition-all duration-300 transform hover:scale-110"
                   aria-label="Instagram"
                 >
@@ -122,24 +120,36 @@ const Footer = () => {
               <h4 className="text-lg font-semibold mb-4 text-dark-purple-200">Services</h4>
               <ul className="space-y-2">
                 <li>
-                  <a href="#" className="text-gray-300 hover:text-white transition-colors duration-300">
+                  <button
+                    onClick={() => scrollToSection('services')}
+                    className="text-gray-300 hover:text-white transition-colors duration-300 text-left"
+                  >
                     Web Development
-                  </a>
+                  </button>
                 </li>
                 <li>
-                  <a href="#" className="text-gray-300 hover:text-white transition-colors duration-300">
+                  <button
+                    onClick={() => scrollToSection('services')}
+                    className="text-gray-300 hover:text-white transition-colors duration-300 text-left"
+                  >
                     Mobile Apps
-                  </a>
+                  </button>
                 </li>
                 <li>
-                  <a href="#" className="text-gray-300 hover:text-white transition-colors duration-300">
+                  <button
+                    onClick={() => scrollToSection('services')}
+                    className="text-gray-300 hover:text-white transition-colors duration-300 text-left"
+                  >
                     Digital Marketing
-                  </a>
+                  </button>
                 </li>
                 <li>
-                  <a href="#" className="text-gray-300 hover:text-white transition-colors duration-300">
+                  <button
+                    onClick={() => scrollToSection('services')}
+                    className="text-gray-300 hover:text-white transition-colors duration-300 text-left"
+                  >
                     UI/UX Design
-                  </a>
+                  </button>
                 </li>
               </ul>
             </div>
@@ -219,12 +229,12 @@ const Footer = () => {
                 © {currentYear} NZ Tech Flow. Made with coffee and late nights.
               </p>
               <div className="flex space-x-6 text-sm">
-                <a href="#" className="text-gray-400 hover:text-white transition-colors duration-300">
+                <button className="text-gray-400 hover:text-white transition-colors duration-300">
                   Privacy Policy
-                </a>
-                <a href="#" className="text-gray-400 hover:text-white transition-colors duration-300">
+                </button>
+                <button className="text-gray-400 hover:text-white transition-colors duration-300">
                   Terms of Service
-                </a>
+                </button>
               </div>
             </div>
           </div>

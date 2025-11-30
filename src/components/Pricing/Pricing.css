@@ -1,0 +1,62 @@
+/* Pricing Section Styles */
+.pricing-category-btn {
+  color: #1a1a1a;
+  background: #f3f4f6;
+  border: 2px solid transparent;
+}
+
+.pricing-category-btn:hover {
+  background: #e5e7eb;
+  color: #581c87;
+}
+
+.pricing-category-btn.active {
+  background: #581c87;
+  color: #ffffff;
+  border-color: #581c87;
+}
+
+.pricing-card {
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.popular-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.pricing-card:hover {
+  border-color: #581c87;
+}
+
+.pricing-card:hover .pricing-card h3 {
+  color: #581c87;
+}
+

@@ -26,11 +26,29 @@
   }
   
   .section-padding {
-    @apply py-16 md:py-24 px-4 sm:px-6 lg:px-8;
+    @apply pt-10 pb-16 md:pt-14 md:pb-24 px-4 sm:px-6 lg:px-8;
   }
   
   .container-custom {
     @apply max-w-7xl mx-auto;
+  }
+  
+  /* Fix for mobile heading cut-off when scrolling - reduced spacing */
+  section[id] {
+    scroll-margin-top: 65px;
+  }
+  
+  @media (max-width: 768px) {
+    section[id] {
+      scroll-margin-top: 55px;
+    }
+    
+    /* Ensure headings are fully visible on mobile */
+    h2.text-2xl,
+    h2.text-3xl {
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
   }
 }
 

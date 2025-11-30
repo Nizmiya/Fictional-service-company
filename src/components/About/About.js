@@ -1,19 +1,6 @@
 import React from 'react';
 import './About.css';
-import { images } from '../../utils/imageLoader';
 
-// About image will be automatically loaded if about-image.jpg exists
-const aboutImage = images.aboutImage;
-
-/**
- * About Us Section Component
- * 
- * Features:
- * - Company information and mission
- * - Modern layout with text and visual elements
- * - Responsive design
- * - Purple theme integration
- */
 const About = () => {
   return (
     <section id="about" className="about-section section-padding bg-white">
@@ -21,7 +8,7 @@ const About = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Side - Content */}
           <div className="animate-fade-in">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-dark-purple-900 mb-6">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-dark-purple-900 mb-6 break-words">
               Who We Are
             </h2>
             <div className="space-y-4 text-gray-700 leading-relaxed">
@@ -93,17 +80,8 @@ const About = () => {
 
           {/* Right Side - Visual Element */}
           <div className="animate-slide-up">
-            {/* Automatically uses about-image.jpg if it exists, otherwise uses gradient design */}
-            {aboutImage ? (
-              <div className="rounded-2xl overflow-hidden shadow-2xl">
-                <img 
-                  src={aboutImage} 
-                  alt="NZ Tech Flow Team" 
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            ) : (
-              <div className="about-visual bg-gradient-to-br from-dark-purple-600 to-dark-purple-800 rounded-2xl p-12 text-center shadow-2xl">
+            {/* Gradient design with statistics */}
+            <div className="about-visual bg-gradient-to-br from-dark-purple-600 to-dark-purple-800 rounded-2xl p-12 text-center shadow-2xl">
               <div className="mb-6">
                 <svg className="w-24 h-24 mx-auto text-white opacity-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
@@ -134,7 +112,153 @@ const About = () => {
                 </p>
               </div>
               </div>
-            )}
+          </div>
+        </div>
+
+        {/* Client Feedback Section */}
+        <div className="mt-20 pt-16 border-t border-gray-200">
+          <div className="text-center mb-12">
+            <h3 className="text-2xl sm:text-3xl font-bold text-dark-purple-900 mb-4">
+              What Our Clients Say
+            </h3>
+            <p className="text-gray-600">
+              Don't just take our word for it - hear from our satisfied clients
+            </p>
+          </div>
+
+          {/* Auto-scrolling Testimonials */}
+          <div className="testimonials-container overflow-hidden relative">
+            <div className="testimonials-track flex gap-6">
+              {/* First set of cards */}
+              {[
+                {
+                  name: 'Sarah Johnson',
+                  role: 'CEO, TechStart Inc.',
+                  feedback: 'Outstanding service! They delivered exactly what we needed on time and within budget. Highly recommended!',
+                  rating: 5
+                },
+                {
+                  name: 'Michael Chen',
+                  role: 'Founder, Digital Solutions',
+                  feedback: 'Professional team with great attention to detail. Our website looks amazing and performs perfectly.',
+                  rating: 5
+                },
+                {
+                  name: 'Emily Rodriguez',
+                  role: 'Marketing Director, BrandCo',
+                  feedback: 'The best web development experience we\'ve had. They truly understand our business needs.',
+                  rating: 5
+                },
+                {
+                  name: 'David Thompson',
+                  role: 'Owner, Local Business Hub',
+                  feedback: 'Fast, reliable, and creative. Our new website has increased our online presence significantly.',
+                  rating: 5
+                },
+                {
+                  name: 'Lisa Anderson',
+                  role: 'Product Manager, InnovateTech',
+                  feedback: 'Excellent communication throughout the project. They made the entire process smooth and easy.',
+                  rating: 5
+                },
+                {
+                  name: 'James Wilson',
+                  role: 'Director, Global Services',
+                  feedback: 'Top-notch quality and professionalism. We\'re extremely happy with the final result.',
+                  rating: 5
+                }
+              ].map((testimonial, index) => (
+                <div
+                  key={`first-${index}`}
+                  className="testimonial-card flex-shrink-0 w-80 bg-white rounded-lg shadow-md p-6 border border-gray-100 hover:shadow-lg transition-shadow duration-300"
+                >
+                  <div className="flex items-center mb-4">
+                    <div className="w-12 h-12 bg-gradient-to-br from-dark-purple-600 to-dark-purple-800 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                      {testimonial.name.charAt(0)}
+                    </div>
+                    <div className="ml-4">
+                      <h4 className="font-semibold text-dark-purple-900">{testimonial.name}</h4>
+                      <p className="text-sm text-gray-600">{testimonial.role}</p>
+                    </div>
+                  </div>
+                  <div className="flex mb-3">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <svg key={i} className="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                      </svg>
+                    ))}
+                  </div>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    "{testimonial.feedback}"
+                  </p>
+                </div>
+              ))}
+
+              {/* Duplicate set for seamless loop */}
+              {[
+                {
+                  name: 'Sarah Johnson',
+                  role: 'CEO, TechStart Inc.',
+                  feedback: 'Outstanding service! They delivered exactly what we needed on time and within budget. Highly recommended!',
+                  rating: 5
+                },
+                {
+                  name: 'Michael Chen',
+                  role: 'Founder, Digital Solutions',
+                  feedback: 'Professional team with great attention to detail. Our website looks amazing and performs perfectly.',
+                  rating: 5
+                },
+                {
+                  name: 'Emily Rodriguez',
+                  role: 'Marketing Director, BrandCo',
+                  feedback: 'The best web development experience we\'ve had. They truly understand our business needs.',
+                  rating: 5
+                },
+                {
+                  name: 'David Thompson',
+                  role: 'Owner, Local Business Hub',
+                  feedback: 'Fast, reliable, and creative. Our new website has increased our online presence significantly.',
+                  rating: 5
+                },
+                {
+                  name: 'Lisa Anderson',
+                  role: 'Product Manager, InnovateTech',
+                  feedback: 'Excellent communication throughout the project. They made the entire process smooth and easy.',
+                  rating: 5
+                },
+                {
+                  name: 'James Wilson',
+                  role: 'Director, Global Services',
+                  feedback: 'Top-notch quality and professionalism. We\'re extremely happy with the final result.',
+                  rating: 5
+                }
+              ].map((testimonial, index) => (
+                <div
+                  key={`second-${index}`}
+                  className="testimonial-card flex-shrink-0 w-80 bg-white rounded-lg shadow-md p-6 border border-gray-100 hover:shadow-lg transition-shadow duration-300"
+                >
+                  <div className="flex items-center mb-4">
+                    <div className="w-12 h-12 bg-gradient-to-br from-dark-purple-600 to-dark-purple-800 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                      {testimonial.name.charAt(0)}
+                    </div>
+                    <div className="ml-4">
+                      <h4 className="font-semibold text-dark-purple-900">{testimonial.name}</h4>
+                      <p className="text-sm text-gray-600">{testimonial.role}</p>
+                    </div>
+                  </div>
+                  <div className="flex mb-3">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <svg key={i} className="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                      </svg>
+                    ))}
+                  </div>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    "{testimonial.feedback}"
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

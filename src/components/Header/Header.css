@@ -23,3 +23,8 @@
   width: 100%;
 }
 
+/* Active nav link - always show underline */
+.nav-link.active::after {
+  width: 100%;
+}
+

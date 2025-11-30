@@ -3,6 +3,70 @@
   position: relative;
 }
 
+/* Contact Image Styles */
+.contact-image-container {
+  position: relative;
+}
+
+.contact-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.contact-image {
+  width: 100%;
+  height: auto;
+  min-height: 400px;
+  max-height: 500px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.contact-image:hover {
+  transform: scale(1.05);
+}
+
+/* Contact Form Container - Smaller size */
+.contact-form-container {
+  max-width: 100%;
+  height: fit-content;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* Contact Info Cards - Between image and form */
+.contact-info-cards {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* Simple transparent card style */
+.contact-transparent-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.contact-transparent-card:hover {
+  background: rgba(255, 255, 255, 0.95);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Ensure left and right sides align properly */
+@media (min-width: 1024px) {
+  .contact-image-container {
+    max-width: 500px;
+  }
+}
+
 /* Form input focus animation */
 .contact-section input:focus,
 .contact-section textarea:focus {
@@ -22,5 +86,46 @@
 
 .contact-section svg.text-green-500 {
   animation: successPulse 0.6s ease-in-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .contact-image {
+    min-height: 350px;
+    max-height: 400px;
+  }
+  
+  .contact-form-container {
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  
+  .contact-info-cards {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+  
+  .contact-transparent-card {
+    flex: 1 1 calc(50% - 0.5rem);
+    min-width: 200px;
+  }
+  
+  .contact-image-container {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-image {
+    min-height: 280px;
+    max-height: 320px;
+  }
+  
+  .contact-form-container {
+    padding: 1.25rem !important;
+  }
 }
 

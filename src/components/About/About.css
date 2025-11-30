@@ -24,3 +24,45 @@
   }
 }
 
+/* Testimonials Auto-scroll Styles */
+.testimonials-container {
+  position: relative;
+  width: 100%;
+  padding: 20px 0;
+}
+
+.testimonials-track {
+  animation: scrollTestimonials 30s linear infinite;
+  width: fit-content;
+}
+
+@keyframes scrollTestimonials {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.testimonials-container:hover .testimonials-track {
+  animation-play-state: paused;
+}
+
+.testimonial-card {
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .testimonials-track {
+    animation-duration: 40s;
+  }
+  
+  .testimonial-card {
+    width: 280px !important;
+  }
+}
+

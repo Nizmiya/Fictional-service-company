@@ -3,6 +3,8 @@ import Header from './components/Header/Header';
 import Hero from './components/Hero/Hero';
 import Services from './components/Services/Services';
 import About from './components/About/About';
+import Works from './components/Works/Works';
+import Pricing from './components/Pricing/Pricing';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
 
@@ -12,8 +14,9 @@ import Footer from './components/Footer/Footer';
  * This is the root component that renders all sections of the landing page:
  * - Header (with navigation)
  * - Hero section
- * - Services section
  * - About Us section
+ * - Services section
+ * - Works/Portfolio section
  * - Contact form
  * - Footer
  */
@@ -23,8 +26,10 @@ function App() {
       <Header />
       <main>
         <Hero />
-        <Services />
         <About />
+        <Services />
+        <Works />
+        <Pricing />
         <Contact />
       </main>
       <Footer />

@@ -2,42 +2,54 @@ import React, { useState, useEffect } from 'react';
 import './Header.css';
 import { images } from '../../utils/imageLoader';
 
-// Logo will be automatically loaded if logo.png exists in src/assets/images/
 const logo = images.logo;
 
-/**
- * Header Component
- * 
- * Features:
- * - Logo on the left
- * - Navigation links on the right (Home, Services, About, Contact)
- * - Sticky header that stays at top on scroll
- * - Responsive hamburger menu for mobile devices
- * - Smooth scroll to sections
- */
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
 
-  // Handle scroll event to add shadow effect
+  // Handle scroll event to add shadow effect and detect active section
   useEffect(() => {
+    const sections = ['home', 'about', 'services', 'works', 'pricing', 'contact'];
+    
     const handleScroll = () => {
       if (window.scrollY > 50) {
         setIsScrolled(true);
       } else {
         setIsScrolled(false);
       }
+
+      // Detect which section is currently in view
+      const scrollPosition = window.scrollY + 100; // Offset for header height
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = document.getElementById(sections[i]);
+        if (section && section.offsetTop <= scrollPosition) {
+          setActiveSection(sections[i]);
+          break;
+        }
+      }
     };
 
     window.addEventListener('scroll', handleScroll);
+    // Check on initial load
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Smooth scroll to section
+  // Smooth scroll to section with header offset - reduced spacing
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const headerHeight = window.innerWidth < 768 ? 55 : 60;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerHeight;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
       setIsMenuOpen(false); // Close mobile menu after clicking
     }
   };
@@ -75,25 +87,49 @@ const Header = () => {
           <div className="hidden md:flex md:items-center md:space-x-8">
             <button
               onClick={() => scrollToSection('home')}
-              className="nav-link text-white hover:text-dark-purple-200 transition-colors duration-300 font-medium"
+              className={`nav-link text-white hover:text-dark-purple-200 transition-colors duration-300 font-medium ${
+                activeSection === 'home' ? 'active' : ''
+              }`}
             >
               Home
             </button>
             <button
-              onClick={() => scrollToSection('services')}
-              className="nav-link text-white hover:text-dark-purple-200 transition-colors duration-300 font-medium"
-            >
-              Services
-            </button>
-            <button
               onClick={() => scrollToSection('about')}
-              className="nav-link text-white hover:text-dark-purple-200 transition-colors duration-300 font-medium"
+              className={`nav-link text-white hover:text-dark-purple-200 transition-colors duration-300 font-medium ${
+                activeSection === 'about' ? 'active' : ''
+              }`}
             >
               About
             </button>
             <button
+              onClick={() => scrollToSection('services')}
+              className={`nav-link text-white hover:text-dark-purple-200 transition-colors duration-300 font-medium ${
+                activeSection === 'services' ? 'active' : ''
+              }`}
+            >
+              Services
+            </button>
+            <button
+              onClick={() => scrollToSection('works')}
+              className={`nav-link text-white hover:text-dark-purple-200 transition-colors duration-300 font-medium ${
+                activeSection === 'works' ? 'active' : ''
+              }`}
+            >
+              Our Works
+            </button>
+            <button
+              onClick={() => scrollToSection('pricing')}
+              className={`nav-link text-white hover:text-dark-purple-200 transition-colors duration-300 font-medium ${
+                activeSection === 'pricing' ? 'active' : ''
+              }`}
+            >
+              Pricing
+            </button>
+            <button
               onClick={() => scrollToSection('contact')}
-              className="nav-link text-white hover:text-dark-purple-200 transition-colors duration-300 font-medium"
+              className={`nav-link text-white hover:text-dark-purple-200 transition-colors duration-300 font-medium ${
+                activeSection === 'contact' ? 'active' : ''
+              }`}
             >
               Contact
             </button>
@@ -136,25 +172,49 @@ const Header = () => {
           <div className="px-4 pt-2 pb-4 space-y-2 bg-dark-purple-900">
             <button
               onClick={() => scrollToSection('home')}
-              className="block w-full text-left text-white hover:text-dark-purple-200 py-2 px-4 rounded-lg hover:bg-dark-purple-800 transition-colors duration-300"
+              className={`block w-full text-left text-white hover:text-dark-purple-200 py-2 px-4 rounded-lg hover:bg-dark-purple-800 transition-colors duration-300 ${
+                activeSection === 'home' ? 'bg-dark-purple-800 text-dark-purple-200' : ''
+              }`}
             >
               Home
             </button>
             <button
-              onClick={() => scrollToSection('services')}
-              className="block w-full text-left text-white hover:text-dark-purple-200 py-2 px-4 rounded-lg hover:bg-dark-purple-800 transition-colors duration-300"
-            >
-              Services
-            </button>
-            <button
               onClick={() => scrollToSection('about')}
-              className="block w-full text-left text-white hover:text-dark-purple-200 py-2 px-4 rounded-lg hover:bg-dark-purple-800 transition-colors duration-300"
+              className={`block w-full text-left text-white hover:text-dark-purple-200 py-2 px-4 rounded-lg hover:bg-dark-purple-800 transition-colors duration-300 ${
+                activeSection === 'about' ? 'bg-dark-purple-800 text-dark-purple-200' : ''
+              }`}
             >
               About
             </button>
             <button
+              onClick={() => scrollToSection('services')}
+              className={`block w-full text-left text-white hover:text-dark-purple-200 py-2 px-4 rounded-lg hover:bg-dark-purple-800 transition-colors duration-300 ${
+                activeSection === 'services' ? 'bg-dark-purple-800 text-dark-purple-200' : ''
+              }`}
+            >
+              Services
+            </button>
+            <button
+              onClick={() => scrollToSection('works')}
+              className={`block w-full text-left text-white hover:text-dark-purple-200 py-2 px-4 rounded-lg hover:bg-dark-purple-800 transition-colors duration-300 ${
+                activeSection === 'works' ? 'bg-dark-purple-800 text-dark-purple-200' : ''
+              }`}
+            >
+              Our Works
+            </button>
+            <button
+              onClick={() => scrollToSection('pricing')}
+              className={`block w-full text-left text-white hover:text-dark-purple-200 py-2 px-4 rounded-lg hover:bg-dark-purple-800 transition-colors duration-300 ${
+                activeSection === 'pricing' ? 'bg-dark-purple-800 text-dark-purple-200' : ''
+              }`}
+            >
+              Pricing
+            </button>
+            <button
               onClick={() => scrollToSection('contact')}
-              className="block w-full text-left text-white hover:text-dark-purple-200 py-2 px-4 rounded-lg hover:bg-dark-purple-800 transition-colors duration-300"
+              className={`block w-full text-left text-white hover:text-dark-purple-200 py-2 px-4 rounded-lg hover:bg-dark-purple-800 transition-colors duration-300 ${
+                activeSection === 'contact' ? 'bg-dark-purple-800 text-dark-purple-200' : ''
+              }`}
             >
               Contact
             </button>
