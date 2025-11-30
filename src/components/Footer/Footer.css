@@ -1,0 +1,23 @@
+/* Footer Component Styles */
+.footer {
+  position: relative;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(216, 180, 254, 0.5), transparent);
+}
+
+.social-icon {
+  transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+  box-shadow: 0 4px 12px rgba(216, 180, 254, 0.3);
+}
+

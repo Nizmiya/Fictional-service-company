@@ -1,0 +1,26 @@
+/* Contact Section Styles */
+.contact-section {
+  position: relative;
+}
+
+/* Form input focus animation */
+.contact-section input:focus,
+.contact-section textarea:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(147, 51, 234, 0.15);
+}
+
+/* Success animation */
+@keyframes successPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.contact-section svg.text-green-500 {
+  animation: successPulse 0.6s ease-in-out;
+}
+
